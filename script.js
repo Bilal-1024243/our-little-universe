@@ -2,7 +2,7 @@
 const startButton = document.getElementById("startButton");
 const welcome = document.querySelector(".welcome");
 const universe = document.getElementById("universe");
-const unlockDate = new Date("2026-01-01T00:00:00+01:00");
+const unlockDate = new Date("2026-12-29T00:00:00+01:00");
 let heartInterval = null;
 function checkUnlock() {
    const unlocked = new Date() >= unlockDate;
