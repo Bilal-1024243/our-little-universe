@@ -1,193 +1,143 @@
 /* OUR LITTLE UNIVERSE */
-
 * {
-
-    margin: 0;
-
-    padding: 0;
-
-    box-sizing: border-box;
-
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
 }
-
+html {
+   scroll-behavior: smooth;
+}
 body {
-
-    background: #080808;
-
-    color: #ffffff;
-
-    font-family: Georgia, serif;
-
-    min-height: 100vh;
-
-}
-
-.welcome {
-
-    min-height: 100vh;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    align-items: center;
-
-    text-align: center;
-
-    padding: 30px 20px;
-
-}
-
-.welcome button {
-
-    margin-top: 35px;
-
-    padding: 15px 30px;
-
-    border-radius: 30px;
-
-    min-width: 240px;
-
-    max-width: 100%;
-
-}
- 
-
-.small-heading {
-
-    font-family: Arial, sans-serif;
-
-    font-size: 11px;
-
-    letter-spacing: 5px;
-
-    color: #aaaaaa;
-
-    margin-bottom: 30px;
-
-}
-
-h1 {
-
-    font-size: clamp(38px, 8vw, 75px);
-
-    font-weight: normal;
-
-    margin-bottom: 25px;
-
-}
-
-.message {
-
-    color: #bdbdbd;
-
-    font-size: 17px;
-
-    line-height: 1.8;
-
-    max-width: 420px;
-
-    margin-bottom: 40px;
-
-}
-
-button {
-
-    background: white;
-
-    color: black;
-
-    border: none;
-
-    padding: 16px 30px;
-
-    font-size: 13px;
-
-    letter-spacing: 1px;
-
-    cursor: pointer;
-
-    transition: 0.3s;
-
-}
-
-button:hover {
-
-    background: #cccccc;
-
-    transform: scale(1.05);
-
-}
- #universe {
+   background: #080808;
+   color: #ffffff;
+   font-family: Georgia, serif;
    min-height: 100vh;
-   display: none;
+   overflow-x: hidden;
+   padding: 0;
+}
+button {
+   background: white;
+   color: black;
+   border: none;
+   padding: 16px 30px;
+   font-size: 13px;
+   letter-spacing: 1px;
+   cursor: pointer;
+   transition: 0.3s;
+   border-radius: 30px;
+}
+button:hover {
+   background: #cccccc;
+   transform: scale(1.05);
+}
+.welcome {
+   min-height: 100vh;
+   display: flex;
    flex-direction: column;
    justify-content: center;
    align-items: center;
    text-align: center;
-   padding: 30px;
+   padding: 30px 20px;
 }
-#universe h1 {
-   font-size: clamp(35px, 6vw, 65px);
+.small-heading {
+   font-family: Arial, sans-serif;
+   font-size: 11px;
+   letter-spacing: 5px;
+   color: #aaaaaa;
+   margin-bottom: 30px;
+}
+h1 {
+   font-size: clamp(38px, 8vw, 75px);
+   font-weight: normal;
    margin-bottom: 25px;
 }
-#universe p {
+.message {
+   color: #bdbdbd;
+   font-size: 17px;
+   line-height: 1.8;
+   max-width: 420px;
+   margin-bottom: 25px;
+}
+.countdown {
+   margin-top: 25px;
+   text-align: center;
+}
+.countdown h2,
+.love-notes h2,
+.promises h2,
+.secret-letter h2,
+.final-surprise h2 {
+   color: #ff8fab;
+   margin-bottom: 20px;
+}
+#timer {
+   display: flex;
+   justify-content: center;
+   gap: 12px;
+   flex-wrap: wrap;
+}
+#timer div {
+   background: rgba(255,255,255,0.08);
+   padding: 15px;
+   border: 1px solid rgba(255,143,171,0.4);
+   border-radius: 15px;
+   min-width: 75px;
+}
+#timer span {
+   display: block;
+   font-size: 28px;
+   font-weight: bold;
+   color: #ff8fab;
+   margin-bottom: 8px;
+}
+.welcome button {
+   margin-top: 30px;
+   min-width: 240px;
+}
+.locked-message {
+   display: block;
+   width: 90%;
+   max-width: 450px;
+   margin: 20px auto;
+   text-align: center;
+   line-height: 1.8;
+   color: #f4b8d3;
+}
+/* MAIN UNIVERSE */
+#universe {
+   display: none;
+   position: relative;
+   flex-direction: column;
+   align-items: center;
+   text-align: center;
+   min-height: 100vh;
+   padding: 50px 20px;
+   background: radial-gradient(circle at center, #241326, #080808 75%);
+   overflow: hidden;
+   isolation: isolate;
+}
+#universe > * {
+   position: relative;
+   z-index: 1;
+   width: 100%;
+}
+#universe > h1 {
+   font-size: clamp(35px, 6vw, 65px);
+}
+#universe > p {
    font-size: 20px;
    line-height: 1.8;
    color: #dddddd;
    max-width: 600px;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Romantic universe background */
-#universe {
-   background: radial-gradient(
-       circle at center,
-       #241326,
-       #080808 75%
-   );
-   position: relative;
-   overflow: hidden;
-}
-/* Floating hearts */
+/* FLOATING HEARTS */
 .heart {
-   position: absolute;
+   position: fixed;
    bottom: -50px;
    color: #ff8fab;
-   font-size: 25px;
-   animation: floatUp 8s linear infinite;
+   z-index: 0;
    pointer-events: none;
+   animation: floatUp 8s linear forwards;
 }
 @keyframes floatUp {
    0% {
@@ -202,682 +152,269 @@ button:hover {
        opacity: 0;
    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.countdown {
-   margin-top: 45px;
-   text-align: center;
-}
-.countdown h2 {
-   font-size: 24px;
-   margin-bottom: 25px;
-   color: #ff8fab;
-}
-#timer {
-   display: flex;
-   justify-content: center;
-   gap: 20px;
-   flex-wrap: wrap;
-}
-#timer div {
-   background: rgba(255, 255, 255, 0.08);
-   padding: 20px;
-   border: 1px solid rgba(255, 143, 171, 0.4);
-   border-radius: 15px;
-   min-width: 85px;
-   color: white;
-}
-#timer span {
-   display: block;
-   font-size: 32px;
-   font-weight: bold;
-   color: #ff8fab;
-   margin-bottom: 8px;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.love-notes {
-
-    margin: 70px auto 30px;
-
-    text-align: center;
-
-    max-width: 600px;
-
-    padding: 30px;
-
-}
-
-.love-notes h2 {
-
-    color: #ff8fab;
-
-    font-size: 26px;
-
-    margin-bottom: 20px;
-
-}
-
-.love-notes p {
-
-    color: #dddddd;
-
-    line-height: 1.8;
-
-    margin-bottom: 25px;
-
-}
-
-#loveMessage {
-
-    color: #ffb6c8;
-
-    font-size: 20px;
-
-    margin-top: 25px;
-
-    min-height: 60px;
-
-}
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.promises {
-
-    margin: 60px auto;
-
-    padding: 30px;
-
-    max-width: 650px;
-
-    text-align: center;
-
-}
-
-.promises h2 {
-
-    color: #ff8fab;
-
-    font-size: 27px;
-
-    margin-bottom: 20px;
-
-}
-
-.promises > p {
-
-    color: #dddddd;
-
-    margin-bottom: 25px;
-
-    line-height: 1.8;
-
-}
-
-.promise-list p {
-
-    background: rgba(255, 255, 255, 0.06);
-
-    border: 1px solid rgba(255, 143, 171, 0.25);
-
-    border-radius: 12px;
-
-    padding: 16px;
-
-    margin: 12px 0;
-
-    color: #ffffff;
-
-    line-height: 1.6;
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@keyframes fadeInUp {
-
-    from {
-
-        opacity: 0;
-
-        transform: translateY(25px);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform: translateY(0);
-
-    }
-
-}
-
-.welcome > * {
-
-    animation: fadeInUp 1.2s ease forwards;
-
-}
-
-.welcome > *:nth-child(2) {
-
-    animation-delay: 0.3s;
-
-}
-
-.welcome > *:nth-child(3) {
-
-    animation-delay: 0.6s;
-
-}
-
-.welcome > *:nth-child(4) {
-
-    animation-delay: 0.9s;
-
-}
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* LOVE NOTES */
+.love-notes,
 .secret-letter {
-   text-align: center;
    max-width: 650px;
-   margin: 60px auto;
+   margin: 50px auto;
    padding: 30px 20px;
+   text-align: center;
 }
-.secret-letter h2 {
-   color: #ff8fab;
+.love-notes p,
+.secret-letter p {
+   color: #dddddd;
+   line-height: 1.8;
    margin-bottom: 20px;
 }
-.secret-letter p {
-   line-height: 1.8;
-   color: #dddddd;
-}
+.love-notes button,
 .secret-letter button {
    display: block;
    margin: 25px auto;
-   padding: 15px 30px;
    min-width: 220px;
    max-width: 100%;
-   border-radius: 30px;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-love-notes button {
+#loveMessage {
+   color: #ffb6c8;
+   font-size: 20px;
+   margin-top: 25px;
+   min-height: 60px;
+}
+/* SECRET LETTER */
+#letterContent {
+   max-width: 550px;
+   margin: 25px auto;
+   padding: 20px;
+   background: rgba(255,143,171,0.08);
+   border-radius: 15px;
+}
+/* ENVELOPE LETTER */
+.envelope {
+   position: relative;
+   width: 100%;
+   max-width: 650px;
+   height: auto;
+   margin: 40px auto;
+   padding: 35px 20px;
+   background: rgba(255,255,255,0.06);
+   border: 1px solid rgba(255,143,171,0.35);
+   border-radius: 18px;
+   transition: border-color 0.5s ease;
+}
+.envelope.open {
+   border-color: #ff8fab;
+}
+.heart-seal {
+   font-size: 35px;
+   color: #ff8fab;
+   margin-bottom: 20px;
+}
+#heartLetterContent {
+   display: none;
+   position: relative;
+   width: 100%;
+   max-width: 550px;
+   height: auto;
+   margin: 25px auto 0;
+   padding: 25px 20px;
+   background: rgba(255,143,171,0.08);
+   border-radius: 15px;
+   overflow-wrap: break-word;
+}
+#heartLetterContent p {
+   display: block;
+   position: static;
+   width: 100%;
+   margin: 0 0 18px;
+   line-height: 1.8;
+   color: #ffffff;
+   text-align: center;
+   white-space: normal;
+}
+/* PROMISES */
+.promises {
+   position: relative;
+   display: block;
+   width: 100%;
+   max-width: 650px;
+   height: auto;
+   margin: 60px auto;
+   padding: 25px 20px;
+   text-align: center;
+   overflow: visible;
+}
+.promises > p {
+   color: #dddddd;
+   margin-bottom: 25px;
+   line-height: 1.8;
+}
+.promise-list {
+   display: flex;
+   flex-direction: column;
+   align-items: stretch;
+   gap: 15px;
+   width: 100%;
+   margin: 20px auto;
+}
+.promise-list > p {
+   position: relative;
+   display: block;
+   width: 100%;
+   height: auto;
+   min-height: 65px;
+   margin: 0;
+   padding: 16px;
+   background: rgba(255,255,255,0.06);
+   border: 1px solid rgba(255,143,171,0.25);
+   border-radius: 12px;
+   color: #ffffff;
+   text-align: center;
+   line-height: 1.7;
+   overflow-wrap: break-word;
+}
+/* FINAL SURPRISE */
+.final-surprise {
+   max-width: 650px;
+   margin: 80px auto 50px;
+   padding: 35px 20px;
+   text-align: center;
+}
+.final-surprise p {
+   color: #dddddd;
+   margin-bottom: 25px;
+   line-height: 1.8;
+}
+.final-surprise button {
    display: block;
    margin: 25px auto;
-   padding: 15px 30px;
-   min-width: 220px;
+   min-width: 230px;
    max-width: 100%;
-   border-radius: 30px;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.final-surprise {
-
-    text-align: center;
-
-    max-width: 650px;
-
-    margin: 80px auto 50px;
-
-    padding: 35px 20px;
-
+#birthdayMessage {
+   margin-top: 30px;
+   padding: 20px;
 }
-
-.final-surprise h2 {
-
-    color: #ff8fab;
-
-    font-size: 28px;
-
-    margin-bottom: 20px;
-
-}
-
-.final-surprise p {
-
-    color: #dddddd;
-
-    margin-bottom: 25px;
-
-    line-height: 1.8;
-
-}
-
-.final-surprise button {
-
-    display: block;
-
-    margin: 25px auto;
-
-    padding: 16px 32px;
-
-    min-width: 230px;
-
-    max-width: 100%;
-
-    border-radius: 30px;
-
-}
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@keyframes birthdayReveal {
-
-    0% {
-
-        opacity: 0;
-
-        transform: translateY(40px) scale(0.9);
-
-    }
-
-    100% {
-
-        opacity: 1;
-
-        transform: translateY(0) scale(1);
-
-    }
-
-}
-
-#birthdayMessage.show {
-
-    animation: birthdayReveal 1.5s ease forwards;
-
-}
-
 #birthdayMessage h1 {
-
-    color: #ff8fab;
-
-    margin: 25px 0;
-
-    text-align: center;
-
+   color: #ff8fab;
+   margin: 25px 0;
+   text-align: center;
 }
-
 #birthdayMessage p {
-
-    color: white;
-
-    font-size: 18px;
-
-    line-height: 2;
-
-    text-align: center;
-
-    white-space: pre-line;
-
+   color: white;
+   font-size: 18px;
+   line-height: 2;
+   text-align: center;
+   white-space: pre-line;
 }
- 
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.confetti {
-
-    position: fixed;
-
-    top: -15px;
-
-    width: 10px;
-
-    height: 15px;
-
-    border-radius: 3px;
-
-    z-index: 9999;
-
-    pointer-events: none;
-
-    animation: confettiFall 5s linear forwards;
-
+@keyframes birthdayReveal {
+   from {
+       opacity: 0;
+       transform: translateY(40px) scale(0.9);
+   }
+   to {
+       opacity: 1;
+       transform: translateY(0) scale(1);
+   }
 }
-
-@keyframes confettiFall {
-
-    0% {
-
-        transform: translateY(0) rotate(0deg);
-
-        opacity: 1;
-
-    }
-
-    100% {
-
-        transform: translateY(110vh) rotate(720deg);
-
-        opacity: 0;
-
-    }
-
+#birthdayMessage.show {
+   animation: birthdayReveal 1.5s ease forwards;
 }
- 
+@media (max-width: 480px) {
+   #universe {
+       padding: 35px 15px;
+   }
+   .promises,
+   .envelope {
+       padding: 25px 15px;
+   }
+   #timer {
+       gap: 8px;
+   }
+   #timer div {
+       min-width: 65px;
+       padding: 12px 8px;
+   }
+}
+#universe > *:not(.heart) {
+   position: relative;
+   z-index: 1;
+}
+.heart {
+   position: fixed !important;
+   z-index: 0 !important;
+   pointer-events: none;
+   animation: floatUp 4s linear forwards;
+}
+/* FLOATING POLAROID MEMORIES */
+.floating-memories {
+   position: fixed !important;
+   inset: 0;
+   width: 100%;
+   height: 100vh;
+   z-index: 0 !important;
+   pointer-events: none;
+   overflow: hidden;
+}
+.polaroid {
+   position: absolute;
+   width: 105px;
+   padding: 7px 7px 12px;
+   background: white;
+   border-radius: 3px;
+   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+   opacity: 0.88;
+   animation: memoryFloat 5s ease-in-out infinite alternate;
+}
+.polaroid img {
+   display: block;
+   width: 100%;
+   height: 95px;
+   object-fit: cover;
+}
+.polaroid p {
+   color: #333;
+   font-size: 10px;
+   text-align: center;
+   margin: 7px 0 0;
+}
+.polaroid-one {
+   top: 12%;
+   left: 3%;
+   transform: rotate(-9deg);
+}
+.polaroid-two {
+   top: 17%;
+   right: 3%;
+   transform: rotate(8deg);
+   animation-delay: 1s;
+}
+.polaroid-three {
+   bottom: 12%;
+   left: 4%;
+   transform: rotate(7deg);
+   animation-delay: 2s;
+}
+.polaroid-four {
+   bottom: 10%;
+   right: 4%;
+   transform: rotate(-8deg);
+   animation-delay: 3s;
+}
+@keyframes memoryFloat {
+   from {
+       translate: 0 0;
+   }
+   to {
+       translate: 0 -18px;
+   }
+}
+@media (max-width: 480px) {
+   .polaroid {
+       width: 82px;
+   }
+   .polaroid img {
+       height: 75px;
+   }
+   .polaroid p {
+       font-size: 8px;
+   }
+}
